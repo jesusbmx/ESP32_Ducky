@@ -185,6 +185,7 @@ namespace Ducky {
         keyboardShortcut(KEY_LEFT_CTRL, KEY_LEFT_SHIFT, KEY_RETURN);
         delay(2000);
 
+        // Esperar autorización UAC
         keyboardArrowLeft();
         keyboardKey(KEY_RETURN);
         delay(2000);
